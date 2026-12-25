@@ -1,4 +1,4 @@
-import { createUser, findUserBYEmail } from "../doa/auth.dao.js";
+import { createUser, findUserBYEmail } from "../dao/auth.dao.js";
 import generateToken from "../utils/token.js";
 import ApiError from "../utils/ApiError.js";
 

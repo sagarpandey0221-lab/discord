@@ -3,7 +3,8 @@ import morgan from "morgan";
 import helmet from "helmet";
 import cookieParser from "cookie-parser"
 import authRoutes from "./routes/auth.routes.js";
-
+import userRoutes from "./routes/user.routes.js";
+import errorMiddleware from "./middileware/globalError.middileware.js";
 
 
 const app = express();
@@ -15,6 +16,7 @@ app.use(morgan("dev"))
 app.use(cookieParser());
 
 app.use("/api/auth",authRoutes);
+app.use("/api/user",userRoutes);
 
 app.get("/api/health",(req,res)=>{
     res.status(200).json({
@@ -23,6 +25,8 @@ app.get("/api/health",(req,res)=>{
     })
 })
 
+
+app.use(errorMiddleware);
 
 
 
